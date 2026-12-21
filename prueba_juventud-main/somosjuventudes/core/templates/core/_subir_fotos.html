@@ -10,7 +10,7 @@
  var MAX=6, MAXBYTES=90000, LADO=1000;
  var input=document.getElementById('fotos-input'), hidden=document.getElementById('fotos-json'),
      prev=document.getElementById('fotos-prev'), msg=document.getElementById('fotos-msg');
- var form=input.closest('form'), btn=form.querySelector('button.btn');
+ var form=input.closest('form');
  var fotos=[], ocupado=0;
  function bytes(u){return Math.floor((u.length-23)*3/4);}
  async function comprimir(file){
@@ -39,6 +39,7 @@
   hidden.value=JSON.stringify(fotos);
  }
  input.addEventListener('change', async function(){
+  var btn=form.querySelector('button.btn'); // se busca recién ahora: ya existe
   var archivos=Array.prototype.slice.call(input.files), fallos=0;
   input.value='';
   archivos=archivos.slice(0, Math.max(0, MAX-fotos.length));
