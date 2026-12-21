@@ -342,11 +342,9 @@ def favicon(request):
             r = FileResponse(open(ruta, "rb"), content_type=mimetypes.guess_type(ruta)[0] or "image/png")
             r["Cache-Control"] = "public, max-age=300"
             return r
+    # Ícono provisorio: se usa mientras no exista core/static/core/icon-1950.(png, jpg, svg...)
     svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
-           "<circle cx='50' cy='50' r='48' fill='#F47B20'/>"
-           "<path d='M28 62q22 22 44 0' stroke='white' stroke-width='7' fill='none' stroke-linecap='round'/>"
-           "<ellipse cx='37' cy='40' rx='5' ry='9' fill='white'/>"
-           "<ellipse cx='63' cy='40' rx='5' ry='9' fill='white'/></svg>")
+           "<rect y='14' width='100' height='12' fill='#ef4b4b'/><rect y='26' width='100' height='12' fill='#f98b32'/><rect y='38' width='100' height='12' fill='#f7cc3c'/><rect y='50' width='100' height='12' fill='#4caf6d'/><rect y='62' width='100' height='12' fill='#4a86d8'/><rect y='74' width='100' height='12' fill='#9b59b6'/></svg>")
     return HttpResponse(svg, content_type="image/svg+xml")
 
 
