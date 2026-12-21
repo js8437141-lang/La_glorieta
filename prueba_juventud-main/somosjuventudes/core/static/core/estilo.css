@@ -110,4 +110,9 @@ main:has(.banner){padding-top:0}
 /* Portada dibujada en código */
 .banner{background:radial-gradient(ellipse at 8% 10%,#6b2f2a88,transparent 40%),radial-gradient(ellipse at 90% 8%,#14505a88,transparent 40%),radial-gradient(ellipse at 85% 85%,#5a2a7088,transparent 45%),#19162a}
 .portada{display:block;width:100%;max-width:1600px;margin:auto;height:auto;aspect-ratio:1330/402}
-@media(max-width:700px){.portada{aspect-ratio:600/402}}
+.portada.mapa{display:none}
+@media(max-width:700px){
+ .portada{aspect-ratio:630/345}
+ .portada.mapa{display:block;aspect-ratio:600/405}
+ .portada:not(.mapa) .deco,.portada.mapa .texto{display:none}
+}
