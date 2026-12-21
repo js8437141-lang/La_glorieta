@@ -1,6 +1,7 @@
 <style>
 .fiesta{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
 .fiesta i{position:absolute;top:-40px;font-style:normal;animation:caer linear infinite;text-shadow:0 0 3px #0005}
+.fiesta i{pointer-events:auto;cursor:pointer;padding:8px;user-select:none;-webkit-tap-highlight-color:transparent}
 .fiesta b{position:absolute;width:7px;height:7px;border-radius:50%}
 @keyframes caer{to{transform:translate(40px,calc(100vh + 80px)) rotate(360deg)}}
 .saludo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;background:#19162aee;color:#fff;border:2px solid #f7cc3c;border-radius:99px;padding:.5rem 1.2rem;font-weight:800;white-space:nowrap;cursor:pointer}
@@ -26,13 +27,38 @@ document.addEventListener('DOMContentLoaded',function(){
   return x.desde<=x.hasta ? hoy>=x.desde&&hoy<=x.hasta : hoy>=x.desde||hoy<=x.hasta;
  });
  if(!f) return;
- var s=document.createElement('button'); s.type='button'; s.className='saludo'; s.title='Cerrar';
- s.textContent=f.saludo.replace('{año}', hoy>='1200'?anio+1:anio);
- s.onclick=function(){s.remove();}; document.body.appendChild(s);
- setTimeout(function(){s.remove();},8000);
+ var cartel, reloj;
+ function avisar(texto,ms){
+  if(cartel) cartel.remove(); clearTimeout(reloj);
+  cartel=document.createElement('button'); cartel.type='button'; cartel.className='saludo'; cartel.title='Cerrar';
+  cartel.textContent=texto; cartel.onclick=function(){this.remove();}; document.body.appendChild(cartel);
+  var c=cartel; reloj=setTimeout(function(){c.remove();},ms);
+ }
+ avisar(f.saludo.replace('{año}', hoy>='1200'?anio+1:anio),8000);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; // sin movimiento si el equipo lo pide
  var capa=document.createElement('div'); capa.className='fiesta'; capa.setAttribute('aria-hidden','true'); document.body.appendChild(capa);
  var chico=innerWidth<700, azar=Math.random;
+ var colores=['#ef4b4b','#f98b32','#f7cc3c','#4caf6d','#4a86d8','#c06bd6'];
+ function estallar(x,y,color,n,radio){ // x, y en píxeles de la pantalla
+  for(var k=0;k<n;k++){
+   var c=document.createElement('b'), a=k/n*6.283, r=radio*(.5+azar()*.6), col=color||colores[k%6];
+   c.style.cssText='left:'+x+'px;top:'+y+'px;background:'+col+';box-shadow:0 0 8px '+col;
+   capa.appendChild(c);
+   c.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+40)+'px)',opacity:0}],{duration:1100,easing:'ease-out'}).onfinish=function(){this.effect.target.remove();};
+  }
+ }
+ var atrapados=0;
+ // QUÉ PASA AL TOCAR: cada 5 íconos aparece una de estas frases
+ var FRASES=['¡Qué puntería!','Sumate a las actividades 💪','La Glorieta: un lugar donde todo empieza 🌈','¡Sos imparable!'];
+ capa.addEventListener('pointerdown',function(e){
+  var p=e.target.closest('i'); if(!p) return;
+  e.preventDefault(); atrapados++;
+  estallar(e.clientX,e.clientY,f.color,14,70);
+  if(navigator.vibrate) navigator.vibrate(30);
+  avisar(atrapados%5 ? '✨ Atrapaste '+atrapados : '🏆 '+atrapados+'. '+FRASES[(atrapados/5-1)%FRASES.length],3000);
+  p.style.visibility='hidden';
+  setTimeout(function(){p.style.left=azar()*100+'%'; p.style.visibility='';},4000);
+ });
  if(!f.fuegos){
   for(var i=0,n=chico?18:36;i<n;i++){
    var p=document.createElement('i'); p.textContent=f.que[i%f.que.length];
@@ -41,16 +67,11 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   return;
  }
- var colores=['#ef4b4b','#f98b32','#f7cc3c','#4caf6d','#4a86d8','#c06bd6'];
- setInterval(function(){
-  if(document.hidden) return;
-  var x=10+azar()*80, y=10+azar()*45, color=colores[Math.floor(azar()*6)];
-  for(var k=0,n=chico?16:28;k<n;k++){
-   var c=document.createElement('b'), a=k/n*6.283, r=60+azar()*80;
-   c.style.cssText='left:'+x+'%;top:'+y+'%;background:'+color+';box-shadow:0 0 8px '+color;
-   capa.appendChild(c);
-   c.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+40)+'px)',opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=function(){this.effect.target.remove();};
-  }
- },900);
+ function alAzar(){ estallar(innerWidth*(.1+azar()*.8), innerHeight*(.1+azar()*.45), colores[Math.floor(azar()*6)], chico?16:28, 140); }
+ setInterval(function(){ if(!document.hidden) alAzar(); },900);
+ // en Año Nuevo, tocar cualquier parte libre de la pantalla lanza un fuego artificial
+ document.addEventListener('pointerdown',function(e){
+  if(!e.target.closest('a,button,input,select,textarea,label,summary')) estallar(e.clientX,e.clientY,null,30,150);
+ });
 });
 </script>
