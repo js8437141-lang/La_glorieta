@@ -87,3 +87,22 @@ header nav{border-top:3px solid;border-image:var(--arco) 1}
 h2,.card h3{font-family:"Rubik",sans-serif;font-weight:800}
 .card{border-width:1px;border-radius:16px}.card .img{background-image:var(--arco)}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
+
+/* --- Portada igual al diseño --- */
+body{overflow-x:clip;background:#19162a}
+main{max-width:1040px}
+.barra,header nav{max-width:1040px;padding-left:1rem;padding-right:1rem}
+header nav a,header nav summary{font-weight:500;padding:.4rem .7rem}
+header nav>a:first-child{padding-left:0}
+.barra .marca img{width:40px;height:31px}
+main:has(.banner){padding-top:0}
+.banner{margin:0 calc(50% - 50vw);background:#19162a}
+.banner img{display:block;width:100%;max-width:1600px;margin:auto;aspect-ratio:1330/402;object-fit:cover}
+.banner+.aviso{margin-top:.4rem;border-radius:14px;box-shadow:0 0 24px #f98b3266;position:relative}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.secciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem;margin-bottom:1.5rem}
+.tarjeta{position:relative;background:#221f35;border:1px solid #ffffff2e;border-radius:14px;padding:1rem;color:#fff;text-decoration:none;min-height:130px}
+.tarjeta h3{margin:0 0 .5rem;padding-right:3.4rem;font:700 1.15rem Rubik,sans-serif}
+.tarjeta p{color:#bbb6cc;margin:0 0 .5rem;font-size:.9rem}
+.insignia{position:absolute;top:.8rem;right:.8rem;width:46px;height:52px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(#ef4b4b,#f7cc3c,#4caf6d,#4a86d8,#9b59b6);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+@media(max-width:700px){.banner img{aspect-ratio:4/3;object-position:19% 50%}}
