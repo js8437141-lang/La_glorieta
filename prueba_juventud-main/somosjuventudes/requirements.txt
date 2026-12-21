@@ -1,0 +1,4 @@
+Django>=5.0
+gspread>=6.0
+google-auth>=2.0
+whitenoise

@@ -1,0 +1,89 @@
+:root{--naranja:#F47B20;--blanco:#fff;--negro:#0d0d0d;--gris:#1c1c1c;--linea:#ffffff33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--negro);color:var(--blanco);font:600 1rem/1.5 "Rubik",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.titulo{font-family:"Titan One","Rubik",sans-serif;font-weight:400;color:var(--naranja);line-height:.95;letter-spacing:-.01em;
+ -webkit-text-stroke:.07em #fff;paint-order:stroke fill;text-shadow:.05em .05em 0 #0006}
+.pildora{display:inline-block;background:var(--blanco);color:var(--naranja);font-family:"Titan One";padding:.1em .6em;border-radius:99px}
+.sub{font-weight:900;text-transform:uppercase;color:var(--naranja);line-height:1.05}
+.sub b{color:var(--blanco)}
+header{position:sticky;top:0;z-index:10;background:#0d0d0dee;backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;padding:.6rem 1.2rem;max-width:1200px;margin:auto}
+nav .marca{font-family:"Titan One";color:var(--naranja);font-size:1.25rem;margin-right:auto}
+nav a,nav summary{padding:.45rem .8rem;border-radius:99px;cursor:pointer;list-style:none;font-weight:800}
+nav a:hover,nav summary:hover,nav a:focus-visible{background:#ffffff1a;outline:none}
+.btn{background:var(--naranja);color:#000;border:0;border-radius:99px;padding:.6rem 1.3rem;font:900 1rem "Rubik";cursor:pointer;display:inline-block}
+.btn:hover{background:#fff}.btn.borde{background:none;color:#fff;border:2px solid #fff}.btn.borde:hover{background:#fff;color:#000}
+.menu{position:relative}.menu summary::-webkit-details-marker{display:none}
+.menu .caja{position:absolute;top:110%;left:0;min-width:200px;background:var(--gris);border:1px solid var(--linea);border-radius:16px;padding:.4rem;display:flex;flex-direction:column}
+.menu .caja a{border-radius:10px}
+main{max-width:1200px;margin:auto;padding:1.5rem 1.2rem 4rem;position:relative}
+.marco{position:relative;padding:2.5rem 1rem 2rem}
+.marco::before,.marco::after{content:"";position:absolute;width:28px;height:28px;border:2px solid var(--linea)}
+.marco::before{top:0;left:0;border-right:0;border-bottom:0}.marco::after{bottom:0;right:0;border-left:0;border-top:0}
+.hero h1{font-size:clamp(3.2rem,11vw,8rem);margin:0}
+.hero h1 .pildora{font-size:.4em;vertical-align:middle}
+.hero p{font-size:clamp(1.5rem,4vw,2.6rem);max-width:12ch;margin:1.2rem 0}
+.sticker{position:absolute;border-radius:50%;pointer-events:none;border:3px solid #000}
+.s1{width:150px;height:150px;right:-30px;top:-20px;background:#fff;transform:rotate(12deg)}
+.s2{width:110px;height:110px;right:90px;top:150px;background:var(--naranja);transform:rotate(-10deg);box-shadow:0 0 0 3px #fff}
+.sticker svg{width:100%;height:100%}
+h2{font-family:"Titan One";font-weight:400;font-size:2rem;margin:2.5rem 0 1rem;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.card{background:var(--gris);border:2px solid var(--linea);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--naranja)}
+.card .img{aspect-ratio:16/10;background:linear-gradient(135deg,var(--naranja),#7a3300) center/cover}
+.card .cuerpo{padding:1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card h3{margin:0;font-family:"Titan One";font-weight:400;font-size:1.3rem}
+.chip{align-self:flex-start;background:var(--naranja);color:#000;font-weight:900;font-size:.8rem;padding:.1rem .7rem;border-radius:99px}
+.chip.gratis{background:#fff}.chip.rojo{background:#ff4d4d}
+.muted{color:#ffffffaa;font-weight:600}
+.aviso{background:var(--naranja);color:#000;border-radius:18px;padding:1rem 1.3rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:900}
+.aviso .btn{background:#000;color:#fff}
+form.caja-form{max-width:460px;display:flex;flex-direction:column;gap:.8rem}
+label{font-weight:800}
+input,select,textarea{width:100%;background:var(--gris);color:#fff;border:2px solid var(--linea);border-radius:14px;padding:.7rem 1rem;font:600 1rem "Rubik"}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--naranja)}
+.msg{border-radius:14px;padding:.8rem 1.1rem;margin:.5rem 0;font-weight:800;background:#fff;color:#000}
+.msg.error{background:#ff4d4d}.msg.success{background:var(--naranja)}
+.msgs{max-width:1200px;margin:0 auto;padding:0 1.2rem}
+footer{border-top:1px solid var(--linea);padding:2rem 1.2rem;text-align:center;color:#ffffff99}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:700px){.sticker{opacity:.5}.s1{width:90px;height:90px}.s2{display:none}}
+
+/* Formularios de publicar */
+.titulo-form{font-size:clamp(2.2rem,8vw,3.5rem);max-width:900px;margin:1rem auto}
+form.caja-form.publicar{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr;gap:1.1rem;background:#141414;border:2px solid var(--linea);border-radius:22px;padding:1.2rem}
+.publicar .campo{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.publicar .btn{justify-self:start;min-width:200px}
+@media(min-width:800px){
+ form.caja-form.publicar{grid-template-columns:1fr 1fr;padding:2rem}
+ .publicar .ancho,.publicar .btn{grid-column:1/-1}
+}
+
+/* --- La Glorieta --- */
+:root{--naranja:#ff9a3c;--negro:#1a1729;--gris:#27233a;--linea:#ffffff24;--arco:linear-gradient(90deg,#ef4b4b,#f98b32,#f7cc3c,#4caf6d,#4a86d8,#9b59b6)}
+body{font-weight:500}
+header{background:#211e33f2;backdrop-filter:none}
+.barra,nav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;max-width:1200px;margin:auto;padding:.6rem 1.2rem}
+.barra{position:relative}.barra a{padding:.4rem .8rem;font-weight:700}.aire{flex:1}
+.barra .marca{font:400 1.35rem "Titan One",sans-serif;color:#fff;display:flex;gap:.5rem;align-items:center;padding-left:0}
+.marca i{width:36px;height:26px;border-radius:5px;background:linear-gradient(#ef4b4b 17%,#f98b32 0 33%,#f7cc3c 0 50%,#4caf6d 0 67%,#4a86d8 0 83%,#9b59b6 0)}
+header nav{border-top:3px solid;border-image:var(--arco) 1}
+.btn,.barra .btn,.msg.success,.chip{background:var(--arco);color:#fff;text-shadow:0 1px 3px #000b}
+.btn:hover{filter:brightness(1.15);background:var(--arco)}
+.btn.borde,.barra .btn.borde{background:none;border:1px solid #fff6;text-shadow:none}
+.btn.claro{background:#fff;color:#000;text-shadow:none}
+.chip.gratis{background:#fff;color:#000;text-shadow:none}.chip.rojo{background:#c92a2a}
+.titulo{color:#fff;-webkit-text-stroke:0;text-shadow:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1rem}
+.hero h1{font-size:clamp(3.6rem,10vw,7.5rem);line-height:.9;filter:drop-shadow(0 0 18px #f98b3266)}
+.burbuja{font-family:"Titan One",sans-serif;font-weight:400;background:var(--arco);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 0 #15121f) drop-shadow(-3px 0 #15121f) drop-shadow(0 4px #15121f) drop-shadow(0 -3px #15121f);display:inline-block}
+.hero img{width:100%;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+.hero .lema{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;text-transform:uppercase;max-width:none;margin:1rem 0 .3rem}
+.hero .muted{font-size:1.1rem;max-width:none;margin:0}
+.aviso{background:var(--arco);color:#fff;text-shadow:0 1px 4px #000c}
+.aviso .btn{background:#e8701a}.aviso .btn.claro{background:#fff;color:#000}
+h2,.card h3{font-family:"Rubik",sans-serif;font-weight:800}
+.card{border-width:1px;border-radius:16px}.card .img{background-image:var(--arco)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}

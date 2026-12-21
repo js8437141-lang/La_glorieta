@@ -1,0 +1,9 @@
+<a class="card" href="{% url 'evento' e.id %}">
+ <div class="img" {% if e.fotos_lista %}style="background-image:url('{% url 'imagen' e.fotos_lista.0 %}')"{% elif e.imagen %}style="background-image:url('{{ e.imagen }}')"{% endif %}></div>
+ <div class="cuerpo">
+  <span class="chip {% if e.gratis %}gratis{% endif %}">{% if e.gratis %}Gratis{% else %}${{ e.precio_n|floatformat:"0" }}{% endif %}</span>
+  <h3>{{ e.titulo }}</h3>
+  <span class="muted">{{ e.cat_nombre }} — {{ e.fecha_txt }}</span>
+  <span class="muted">{{ e.lugar }}</span>
+  {% if e.agotado %}<span class="chip rojo">Agotado</span>{% elif e.disponibles is not None %}<span class="muted">Quedan {{ e.disponibles }} entradas</span>{% endif %}
+ </div></a>

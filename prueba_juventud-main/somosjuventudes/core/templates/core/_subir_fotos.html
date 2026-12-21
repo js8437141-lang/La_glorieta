@@ -1,0 +1,54 @@
+<div>
+ <label for="fotos-input">Fotos (opcional, hasta 6)</label>
+ <input id="fotos-input" type="file" accept="image/*" multiple>
+ <input type="hidden" name="fotos_json" id="fotos-json" value="[]">
+ <div id="fotos-prev" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem"></div>
+ <span class="muted" id="fotos-msg">Podés elegir varias a la vez. Se achican solas antes de subirse.</span>
+</div>
+<script>
+(function(){
+ var MAX=6, MAXBYTES=90000, LADO=1000;
+ var input=document.getElementById('fotos-input'), hidden=document.getElementById('fotos-json'),
+     prev=document.getElementById('fotos-prev'), msg=document.getElementById('fotos-msg');
+ var form=input.closest('form'), btn=form.querySelector('button.btn');
+ var fotos=[], ocupado=0;
+ function bytes(u){return Math.floor((u.length-23)*3/4);}
+ async function comprimir(file){
+  var bmp=await createImageBitmap(file);
+  var esc=Math.min(1, LADO/Math.max(bmp.width,bmp.height));
+  for(var i=0;i<8;i++){
+   var w=Math.max(1,Math.round(bmp.width*esc)), h=Math.max(1,Math.round(bmp.height*esc));
+   var c=document.createElement('canvas'); c.width=w; c.height=h;
+   var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(bmp,0,0,w,h);
+   var calidades=[0.8,0.7,0.6,0.5];
+   for(var k=0;k<calidades.length;k++){var u=c.toDataURL('image/jpeg',calidades[k]); if(bytes(u)<=MAXBYTES) return u;}
+   esc*=0.8;
+  }
+  throw new Error('grande');
+ }
+ function pintar(){
+  prev.innerHTML='';
+  fotos.forEach(function(u,i){
+   var d=document.createElement('div'); d.style.cssText='position:relative';
+   var im=document.createElement('img'); im.src=u; im.alt='Foto '+(i+1); im.style.cssText='width:96px;height:96px;object-fit:cover;border-radius:12px;display:block';
+   var b=document.createElement('button'); b.type='button'; b.textContent='✕'; b.setAttribute('aria-label','Quitar foto '+(i+1));
+   b.style.cssText='position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:26px;height:26px;background:#fff;color:#000;font-weight:900;cursor:pointer';
+   b.onclick=function(){fotos.splice(i,1);pintar();};
+   d.appendChild(im); d.appendChild(b); prev.appendChild(d);
+  });
+  hidden.value=JSON.stringify(fotos);
+ }
+ input.addEventListener('change', async function(){
+  var archivos=Array.prototype.slice.call(input.files), fallos=0;
+  input.value='';
+  archivos=archivos.slice(0, Math.max(0, MAX-fotos.length));
+  if(!archivos.length){msg.textContent='Ya tenés '+MAX+' fotos. Quitá alguna para agregar otra.';return;}
+  ocupado++; btn.disabled=true; msg.textContent='Preparando fotos…';
+  for(var i=0;i<archivos.length;i++){
+   try{ fotos.push(await comprimir(archivos[i])); }catch(e){ fallos++; }
+  }
+  pintar(); ocupado--; if(!ocupado) btn.disabled=false;
+  msg.textContent=fallos?('No se pudieron preparar '+fallos+' archivo(s). Probá con otro formato (JPG o PNG).'):(fotos.length+' foto(s) lista(s).');
+ });
+})();
+</script>

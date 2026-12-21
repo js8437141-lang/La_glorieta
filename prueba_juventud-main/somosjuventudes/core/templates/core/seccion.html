@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}{% block title %}{{ nombre }}{% endblock %}
+{% block content %}<h1 class="titulo" style="font-size:clamp(2.6rem,8vw,5.5rem);margin:1rem 0">{{ nombre }}</h1>
+{% for h in hijas %}<a class="btn borde" href="{% url 'seccion' h.id %}">{{ h.nombre }}</a> {% endfor %}
+{% if novedades %}<h2>Novedades</h2>
+<div class="grid">{% for n in novedades %}{% include "core/_novedad.html" %}{% endfor %}</div>{% endif %}
+<h2>Eventos</h2>
+<div class="grid">{% for e in eventos %}{% include "core/_card.html" %}{% empty %}<p class="muted">No hay eventos en esta sección por ahora.</p>{% endfor %}</div>{% endblock %}

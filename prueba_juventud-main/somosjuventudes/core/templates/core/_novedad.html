@@ -1,0 +1,2 @@
+<article class="card"><div class="cuerpo"><h3>{{ n.titulo }}</h3><span class="muted">{{ n.fecha }}</span><p>{{ n.texto }}</p>
+{% if n.fotos_lista %}{% include "core/_galeria.html" with fotos=n.fotos_lista %}{% endif %}</div></article>

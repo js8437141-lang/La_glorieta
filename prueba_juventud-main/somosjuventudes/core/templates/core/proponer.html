@@ -1,0 +1,5 @@
+{% extends "core/base.html" %}{% block title %}Proponer un cambio{% endblock %}{% block content %}<h1 class="titulo titulo-form">Proponer un cambio</h1>
+<form method="post" class="caja-form publicar">{% csrf_token %}
+<div class="campo ancho"><label for="s">Sección</label><select id="s" name="seccion">{% for k,n in secs %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></div>
+<div class="campo ancho"><label for="x">¿Qué cambiarías?</label><textarea id="x" name="texto" rows="5" maxlength="1000" required></textarea></div>
+<button class="btn">Enviar propuesta</button></form>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "core/base.html" %}{% block title %}Inscriptos{% endblock %}
+{% block content %}<h1 class="titulo" style="font-size:clamp(2.4rem,7vw,4rem);margin:1rem 0">Inscriptos</h1>
+<p class="sub" style="font-size:1.2rem">{{ ev.titulo }}</p>
+<p class="muted">{{ filas|length }} inscripciones · {{ personas }} personas</p>
+<p><a class="btn" href="{% url 'inscriptos_csv' ev.id %}">Descargar para Excel (CSV)</a> <a class="btn borde" href="{% url 'gestionar' %}">Volver</a></p>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:640px">
+<tr style="text-align:left;color:var(--naranja)"><th style="padding:.5rem">Fecha</th><th>Nombre</th><th>Email</th><th>Cant.</th><th>Datos</th></tr>
+{% for f in filas %}<tr style="border-top:1px solid var(--linea);vertical-align:top"><td style="padding:.5rem">{{ f.fecha }}</td><td>{{ f.nombre }}</td><td>{{ f.email }}</td><td>{{ f.cantidad }}</td><td>{{ f.datos }}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted" style="padding:1rem">Todavía no hay inscriptos.</td></tr>{% endfor %}
+</table></div>{% endblock %}

@@ -1,0 +1,2 @@
+{% if fotos %}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem;margin:1rem 0">
+{% for f in fotos %}<a href="{% url 'imagen' f %}" target="_blank" rel="noopener"><img src="{% url 'imagen' f %}" alt="Foto {{ forloop.counter }}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block"></a>{% endfor %}</div>{% endif %}

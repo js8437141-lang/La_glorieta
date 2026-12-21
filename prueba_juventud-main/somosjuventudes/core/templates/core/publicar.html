@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}{% block title %}{% if editando %}Editar{% else %}Publicar{% endif %} evento{% endblock %}
+{% block content %}<h1 class="titulo titulo-form">{% if editando %}Editar{% else %}Publicar{% endif %} evento</h1>
+<form method="post" class="caja-form publicar">{% csrf_token %}
+<div class="campo"><label for="t">Título</label><input id="t" name="titulo" value="{{ e.titulo|default:'' }}" required></div>
+<div class="campo"><label for="c">Sección</label><select id="c" name="categoria">{% for slug,n in categorias %}<option value="{{ slug }}" {% if slug == e.categoria %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+<div class="campo ancho"><label for="d">Descripción</label><textarea id="d" name="descripcion" rows="4" required>{{ e.descripcion }}</textarea></div>
+<div class="campo"><label for="f">Fecha y hora</label><input id="f" type="datetime-local" name="fecha" value="{{ e.fecha|default:'' }}" required></div>
+<div class="campo"><label for="l">Lugar</label><input id="l" name="lugar" value="{{ e.lugar|default:'' }}" required></div>
+<div class="campo"><label for="p">Precio por entrada (0 = gratis)</label><input id="p" type="number" name="precio" value="{{ e.precio }}" min="0" step="0.01"></div>
+<div class="campo"><label for="q">Cantidad de entradas o lugares (0 = sin límite)</label><input id="q" type="number" name="cupos" value="{{ e.cupos }}" min="0"></div>
+<div class="campo ancho"><label for="i">URL de imagen (opcional)</label><input id="i" type="url" name="imagen" value="{{ e.imagen|default:'' }}"></div>
+<div class="campo ancho"><label for="k">Formulario de inscripción (opcional)</label>
+<textarea id="k" name="campos" rows="6" placeholder="Nombre del emprendimiento&#10;Rubro: Gastronomía / Indumentaria / Servicios&#10;Instagram (opcional)&#10;Contanos tu proyecto (largo)">{{ e.campos }}</textarea>
+<span class="muted">Una pregunta por línea. Con dos puntos y opciones separadas por barra se arma una lista desplegable. Agregá (opcional) si no es obligatoria, y (largo) para un cuadro de texto grande. Si lo completás, cada persona se inscribe una sola vez en vez de sacar entradas.</span></div>
+<div class="campo"><label for="ab">Abre la inscripción (opcional)</label><input id="ab" type="datetime-local" name="abre" value="{{ e.abre }}"></div>
+<div class="campo"><label for="ci">Cierra la inscripción (opcional)</label><input id="ci" type="datetime-local" name="cierra" value="{{ e.cierra }}"></div>
+<div class="ancho"><label><input type="checkbox" name="oculto" style="width:auto" {% if e.oculto %}checked{% endif %}> Ocultar este evento del sitio</label></div>
+{% if e.fotos_lista %}<div class="ancho"><label>Fotos actuales (marcá las que quieras quitar)</label>
+<div style="display:flex;flex-wrap:wrap;gap:.7rem">{% for f in e.fotos_lista %}<label><img src="{% url 'imagen' f %}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:12px;display:block"><input type="checkbox" name="quitar" value="{{ f }}" style="width:auto"> Quitar</label>{% endfor %}</div></div>{% endif %}
+<div class="ancho">{% include "core/_subir_fotos.html" %}</div>
+<button class="btn">{% if editando %}Guardar cambios{% else %}Publicar{% endif %}</button></form>{% endblock %}

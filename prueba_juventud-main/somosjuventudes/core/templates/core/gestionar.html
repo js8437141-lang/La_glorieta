@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}{% block title %}Gestionar{% endblock %}
+{% block content %}<h1 class="titulo" style="font-size:3.5rem;margin:1rem 0">Gestionar</h1>
+<p>{% if user_s.es_referente %}<a class="btn" href="{% url 'publicar' %}">Publicar actividad</a> {% endif %}<a class="btn" href="{% url 'publicar_novedad' %}">Publicar novedad o resultado</a>{% if user_s.es_referente %} <a class="btn borde" href="{% url 'proponer' %}">Proponer un cambio</a>{% endif %}</p>
+<h2>Eventos</h2>
+<div class="grid">{% for e in eventos %}<article class="card"><div class="cuerpo"><h3>{{ e.titulo }}</h3><span class="muted">{{ e.categoria }} · {{ e.fecha }}</span>
+<a class="btn borde" href="{% url 'subir_fotos' 'eventos' e.id %}">Subir fotos</a>
+{% if e.edita %}<a class="btn" href="{% url 'editar_evento' e.id %}">Editar</a>
+<a class="btn borde" href="{% url 'inscriptos' e.id %}">Ver inscriptos</a>
+<form method="post" onsubmit="return confirm('¿Eliminar este evento?')">{% csrf_token %}<input type="hidden" name="tabla" value="eventos"><input type="hidden" name="id" value="{{ e.id }}"><button class="btn borde">Eliminar</button></form>{% endif %}</div></article>
+{% empty %}<p class="muted">No hay eventos.</p>{% endfor %}</div>
+<h2>Novedades</h2>
+<div class="grid">{% for n in novedades %}<article class="card"><div class="cuerpo"><h3>{{ n.titulo }}</h3><span class="muted">{{ n.seccion|default:"general" }} · {{ n.fecha }}</span>
+<a class="btn borde" href="{% url 'subir_fotos' 'novedades' n.id %}">Subir fotos</a>
+{% if n.edita %}<a class="btn" href="{% url 'editar_novedad' n.id %}">Editar</a>
+<form method="post" onsubmit="return confirm('¿Eliminar esta novedad?')">{% csrf_token %}<input type="hidden" name="tabla" value="novedades"><input type="hidden" name="id" value="{{ n.id }}"><button class="btn borde">Eliminar</button></form>{% endif %}</div></article>
+{% empty %}<p class="muted">No hay novedades.</p>{% endfor %}</div>{% endblock %}

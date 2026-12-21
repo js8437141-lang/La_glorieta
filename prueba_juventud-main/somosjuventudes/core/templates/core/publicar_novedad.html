@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}{% block title %}{% if editando %}Editar{% else %}Publicar{% endif %} novedad{% endblock %}
+{% block content %}<h1 class="titulo titulo-form">{% if editando %}Editar{% else %}Publicar{% endif %} novedad</h1>
+<form method="post" class="caja-form publicar">{% csrf_token %}
+<div class="campo ancho"><label for="t">Título</label><input id="t" name="titulo" value="{{ n.titulo }}" required></div>
+<div class="campo ancho"><label for="x">Texto</label><textarea id="x" name="texto" rows="6" required>{{ n.texto }}</textarea></div>
+<div class="campo ancho"><label for="s">¿Dónde se muestra?</label>
+<select id="s" name="seccion">{% if general %}<option value="">Solo en Novedades (general)</option>{% endif %}
+{% for slug,nombre in categorias %}<option value="{{ slug }}" {% if slug == n.seccion %}selected{% endif %}>Novedades + sección {{ nombre }}</option>{% endfor %}</select></div>
+{% if n.fotos_lista %}<div class="ancho"><label>Fotos actuales (marcá las que quieras quitar)</label>
+<div style="display:flex;flex-wrap:wrap;gap:.7rem">{% for f in n.fotos_lista %}<label><img src="{% url 'imagen' f %}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:12px;display:block"><input type="checkbox" name="quitar" value="{{ f }}" style="width:auto"> Quitar</label>{% endfor %}</div></div>{% endif %}
+<div class="ancho">{% include "core/_subir_fotos.html" %}</div>
+<button class="btn">{% if editando %}Guardar cambios{% else %}Publicar{% endif %}</button></form>{% endblock %}

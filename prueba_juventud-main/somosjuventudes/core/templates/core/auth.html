@@ -1,0 +1,10 @@
+{% extends "core/base.html" %}{% block title %}{% if modo == "registro" %}Registrate{% else %}Iniciá sesión{% endif %}{% endblock %}
+{% block content %}<div class="marco">
+<h1 class="titulo" style="font-size:clamp(2.6rem,8vw,5rem);margin:0 0 1.5rem">{% if modo == "registro" %}Registrate{% else %}Iniciá sesión{% endif %}</h1>
+<form method="post" class="caja-form">{% csrf_token %}
+{% if modo == "registro" %}<label for="n">Nombre</label><input id="n" name="nombre" required>{% endif %}
+<label for="e">Email</label><input id="e" type="email" name="email" required>
+<label for="p">Contraseña</label><input id="p" type="password" name="password" minlength="8" required>
+<button class="btn">{% if modo == "registro" %}Crear mi cuenta{% else %}Entrar{% endif %}</button>
+<span class="muted">{% if modo == "registro" %}¿Ya tenés cuenta? <a href="{% url 'ingresar' %}" style="color:var(--naranja)">Iniciá sesión</a>{% else %}¿Primera vez? <a href="{% url 'registro' %}" style="color:var(--naranja)">Registrate</a>{% endif %}</span>
+</form></div>{% endblock %}

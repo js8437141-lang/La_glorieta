@@ -1,0 +1,6 @@
+{% extends "core/base.html" %}{% block title %}Mis entradas{% endblock %}
+{% block content %}<h1 class="titulo" style="font-size:3.5rem;margin:1rem 0">Mis entradas</h1>
+<div class="grid">{% for i in mias %}<article class="card"><div class="cuerpo"><h3>{{ i.evento.titulo|default:"Evento" }}</h3>
+<span class="muted">{{ i.cantidad }} entrada(s) — reservadas el {{ i.fecha }}</span>
+{% if i.evento %}<span class="muted">{{ i.evento.fecha_txt }} · {{ i.evento.lugar }}</span>{% endif %}</div></article>
+{% empty %}<p class="muted">Todavía no reservaste entradas. Mirá los <a href="{% url 'inicio' %}" style="color:var(--naranja)">próximos eventos</a>.</p>{% endfor %}</div>{% endblock %}

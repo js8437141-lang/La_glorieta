@@ -1,0 +1,26 @@
+{% load static %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="{% url 'favicon' %}">
+<title>{% block title %}La Glorieta{% endblock %} · Asociación Civil LGBT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Titan+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'core/estilo.css' %}"></head>
+<body>
+<header><div class="barra">
+ <a class="marca" href="{% url 'inicio' %}"><i></i>La Glorieta LGBT</a><span class="aire"></span>
+ {% if user_s %}
+  <a href="{% url 'mis_entradas' %}">Mis inscripciones</a>
+  {% if user_s.gestiona %}<a class="btn" href="{% url 'gestionar' %}">Gestionar</a>{% endif %}
+  {% if user_s.es_admin %}<a class="btn borde" href="{% url 'panel' %}">Comisión</a>{% endif %}
+  <a href="{% url 'salir' %}">Salir ({{ user_s.nombre }})</a>
+ {% else %}<a class="btn" href="{% url 'ingresar' %}">Iniciá sesión</a><a class="btn borde" href="{% url 'registro' %}">Registrate</a>{% endif %}
+</div><nav aria-label="Secciones">
+ <a href="{% url 'inicio' %}">Inicio</a><a href="{% url 'novedades' %}">Novedades</a>
+ {% for s in menu %}{% if s.hijas %}<details class="menu" name="sec"><summary>{{ s.nombre }} ▾</summary><div class="caja"><a href="{% url 'seccion' s.id %}">Ver todo</a>{% for h in s.hijas %}<a href="{% url 'seccion' h.id %}">{{ h.nombre }}</a>{% endfor %}</div></details>
+ {% else %}<a href="{% url 'seccion' s.id %}">{{ s.nombre }}</a>{% endif %}{% endfor %}
+</nav></header>
+<div class="msgs">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}</div>
+<main>{% block content %}{% endblock %}</main>
+<footer>Asociación Civil La Glorieta LGBT — San Juan, Argentina</footer>
+</body></html>

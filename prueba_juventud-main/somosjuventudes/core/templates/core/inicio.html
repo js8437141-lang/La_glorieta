@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}{% load static %}
+{% block content %}
+<section class="hero">
+ <div><h1><span class="burbuja">La<br>Glorieta</span></h1>
+ <p class="lema">Un lugar donde todo empieza 🌈</p>
+ <p class="muted">Asociación Civil LGBT, San Juan. Comunidad, deporte y diversidad.</p></div>
+ <img src="{% static 'core/hero.jpg' %}" alt="">
+</section>
+{% if not user_s %}<div class="aviso"><span>Iniciá sesión o registrate para sumarte a las actividades y deportes.</span>
+ <span><a class="btn" href="{% url 'ingresar' %}">Iniciá sesión</a> <a class="btn claro" href="{% url 'registro' %}">Registrate</a></span></div>{% endif %}
+<h2>Próximas actividades y deportes</h2>
+<div class="grid">{% for e in eventos %}{% include "core/_card.html" %}{% empty %}<p class="muted">Todavía no hay eventos publicados.</p>{% endfor %}</div>
+<h2>Novedades</h2>
+<div class="grid">{% for n in novedades %}{% include "core/_novedad.html" %}{% empty %}<p class="muted">Pronto vas a ver novedades acá.</p>{% endfor %}</div>
+{% endblock %}

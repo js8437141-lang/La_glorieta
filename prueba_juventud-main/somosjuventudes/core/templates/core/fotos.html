@@ -1,0 +1,3 @@
+{% extends "core/base.html" %}{% block title %}Subir fotos{% endblock %}{% block content %}<h1 class="titulo titulo-form">Subir fotos</h1>
+<form method="post" class="caja-form publicar">{% csrf_token %}<p class="ancho">{{ titulo }}</p>
+<div class="ancho">{% include "core/_subir_fotos.html" %}</div><button class="btn">Agregar fotos</button></form>{% endblock %}
