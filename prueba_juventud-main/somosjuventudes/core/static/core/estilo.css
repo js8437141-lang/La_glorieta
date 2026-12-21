@@ -106,3 +106,8 @@ main:has(.banner){padding-top:0}
 .tarjeta p{color:#bbb6cc;margin:0 0 .5rem;font-size:.9rem}
 .insignia{position:absolute;top:.8rem;right:.8rem;width:46px;height:52px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(#ef4b4b,#f7cc3c,#4caf6d,#4a86d8,#9b59b6);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 @media(max-width:700px){.banner img{aspect-ratio:4/3;object-position:19% 50%}}
+
+/* Portada dibujada en código */
+.banner{background:radial-gradient(ellipse at 8% 10%,#6b2f2a88,transparent 40%),radial-gradient(ellipse at 90% 8%,#14505a88,transparent 40%),radial-gradient(ellipse at 85% 85%,#5a2a7088,transparent 45%),#19162a}
+.portada{display:block;width:100%;max-width:1600px;margin:auto;height:auto;aspect-ratio:1330/402}
+@media(max-width:700px){.portada{aspect-ratio:600/402}}
