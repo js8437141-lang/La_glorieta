@@ -1,7 +1,8 @@
 {% extends "core/base.html" %}{% load static %}
 {% block content %}
 <div class="banner"><h1 class="oculto">La Glorieta, Asociación Civil LGBT de San Juan. Un lugar donde todo empieza.</h1>
-<img src="{% static 'core/hero.jpg' %}" width="1330" height="402" alt=""></div>
+{% include "core/_hero.html" %}
+</div>
 {% if not user_s %}<div class="aviso"><span>Iniciá sesión o registrate para sumarte a las actividades y deportes.</span>
  <span><a class="btn" href="{% url 'ingresar' %}">Iniciá sesión</a> <a class="btn claro" href="{% url 'registro' %}">Registrate</a></span></div>{% endif %}
 <h2>Próximas actividades y deportes</h2>
