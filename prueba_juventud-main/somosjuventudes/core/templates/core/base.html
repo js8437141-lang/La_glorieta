@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="{% static 'core/estilo.css' %}"></head>
 <body>
 <header><div class="barra">
- <a class="marca" href="{% url 'inicio' %}"><i></i>La Glorieta LGBT</a><span class="aire"></span>
+ <a class="marca" href="{% url 'inicio' %}"><img src="{% static 'core/bandera.png' %}" alt="">La Glorieta LGBT</a>{% if not user_s %}<a class="btn" href="{% url 'registro' %}">¡Registrate!</a>{% endif %}<span class="aire"></span>
  {% if user_s %}
   <a href="{% url 'mis_entradas' %}">Mis inscripciones</a>
   {% if user_s.gestiona %}<a class="btn" href="{% url 'gestionar' %}">Gestionar</a>{% endif %}
