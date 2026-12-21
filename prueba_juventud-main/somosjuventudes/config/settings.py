@@ -45,3 +45,8 @@ for _v in (os.environ.get("VERCEL_URL"), os.environ.get("VERCEL_PROJECT_PRODUCTI
         CSRF_TRUSTED_ORIGINS.append("https://" + _v)
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 4_000_000  # fotos ya achicadas viajan en el formulario (Vercel admite ~4,5 MB)
+
+# Con DEBUG=0 Django no muestra los errores: así quedan en los Logs de Vercel
+LOGGING = {"version": 1, "disable_existing_loggers": False,
+           "handlers": {"consola": {"class": "logging.StreamHandler"}},
+           "loggers": {"django.request": {"handlers": ["consola"], "level": "ERROR"}}}
