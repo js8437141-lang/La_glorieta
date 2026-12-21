@@ -1,0 +1,37 @@
+<button type="button" id="tema" class="tema"></button>
+<style>
+.tema{background:none;border:1px solid #8886;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.2rem;line-height:1}
+html{color-scheme:dark}
+html.claro{color-scheme:light;--negro:#faf7ff;--gris:#fff;--linea:#1a172926;--blanco:#1a1729}
+html.claro body,html.claro .banner{background-color:#faf7ff;color:#1a1729}
+html.claro header{background:#fffffff2}
+html.claro :is(header a,header summary,.barra .marca,h2,.titulo,.sub b,.card h3){color:#1a1729}
+html.claro :is(.barra .btn:not(.borde),.btn:not(.borde,.claro)){color:#fff}
+html.claro .btn.borde,html.claro .barra .btn.borde{color:#1a1729;border-color:#1a172966}
+html.claro .btn.borde:hover{background:#1a172914}
+html.claro :is(input,select,textarea){color:#1a1729;background:#fff}
+html.claro form.caja-form.publicar{background:#fff}
+html.claro .tarjeta{background:#fff;color:#1a1729;border-color:#1a172926}
+html.claro :is(.muted,.tarjeta p,footer){color:#55506b}
+html.claro .msg:not(.success,.error){background:#ece8f7}
+/* portada */
+html.claro .portada .texto>text{fill:#1a1729}
+html.claro .portada .deco g[fill="url(#a)"]{stroke:#4a4560;fill-opacity:.35}
+</style>
+<script>
+(function(){
+ var raiz=document.documentElement, boton=document.getElementById('tema');
+ function aplicar(claro){
+  raiz.classList.toggle('claro',claro);
+  boton.textContent=claro?'☀️':'🌙'; // sol en modo claro, luna en modo oscuro
+  boton.title=claro?'Cambiar a modo oscuro':'Cambiar a modo claro';
+  boton.setAttribute('aria-label',boton.title);
+ }
+ var guardado=null; try{guardado=localStorage.getItem('tema');}catch(e){}
+ aplicar(guardado==='claro'); // por defecto, oscuro
+ boton.onclick=function(){
+  var claro=!raiz.classList.contains('claro'); aplicar(claro);
+  try{localStorage.setItem('tema',claro?'claro':'oscuro');}catch(e){}
+ };
+})();
+</script>
