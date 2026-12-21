@@ -1,0 +1,56 @@
+<style>
+.fiesta{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.fiesta i{position:absolute;top:-40px;font-style:normal;animation:caer linear infinite;text-shadow:0 0 3px #0005}
+.fiesta b{position:absolute;width:7px;height:7px;border-radius:50%}
+@keyframes caer{to{transform:translate(40px,calc(100vh + 80px)) rotate(360deg)}}
+.saludo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;background:#19162aee;color:#fff;border:2px solid #f7cc3c;border-radius:99px;padding:.5rem 1.2rem;font-weight:800;white-space:nowrap;cursor:pointer}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ // AGREGAR O CAMBIAR FECHAS ACÁ. Formato "MMDD" (8 de diciembre = "1208")
+ var FECHAS=[
+  {id:'anionuevo', desde:'1230', hasta:'0101', fuegos:true, saludo:'🎆 ¡Feliz {año}!'},
+  {id:'navidad',   desde:'1208', hasta:'1229', que:['❄︎'], color:'#8cc8ff', saludo:'🎄 ¡Felices fiestas!'},
+  {id:'amor',      desde:'0214', hasta:'0214', que:['❤️','💛','💚','💙','💜'], saludo:'💘 El amor es amor'},
+  {id:'mujer',     desde:'0308', hasta:'0308', que:['💜'], saludo:'💜 Día de la Mujer'},
+  {id:'mayo',      desde:'0525', hasta:'0525', que:['●'], color:'#75aadb', saludo:'🇦🇷 ¡Viva la Patria!'},
+  {id:'orgullo',   desde:'0601', hasta:'0630', que:['🌈','✨'], saludo:'🏳️‍🌈 Mes del Orgullo'},
+  {id:'julio',     desde:'0709', hasta:'0709', que:['●'], color:'#75aadb', saludo:'🇦🇷 ¡Feliz Día de la Independencia!'},
+  {id:'amigo',     desde:'0720', hasta:'0720', que:['🎈','🤝'], saludo:'🤝 ¡Feliz Día del Amigo!'},
+  {id:'primavera', desde:'0921', hasta:'0921', que:['🌸','🌼'], saludo:'🌸 ¡Llegó la primavera!'}
+ ];
+ var hoy='{% now "md" %}', anio=Number('{% now "Y" %}');
+ var prueba=new URLSearchParams(location.search).get('temporada'); // para probar: ?temporada=anionuevo
+ var f=FECHAS.find(function(x){
+  if(prueba) return x.id===prueba;
+  return x.desde<=x.hasta ? hoy>=x.desde&&hoy<=x.hasta : hoy>=x.desde||hoy<=x.hasta;
+ });
+ if(!f) return;
+ var s=document.createElement('button'); s.type='button'; s.className='saludo'; s.title='Cerrar';
+ s.textContent=f.saludo.replace('{año}', hoy>='1200'?anio+1:anio);
+ s.onclick=function(){s.remove();}; document.body.appendChild(s);
+ setTimeout(function(){s.remove();},8000);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; // sin movimiento si el equipo lo pide
+ var capa=document.createElement('div'); capa.className='fiesta'; capa.setAttribute('aria-hidden','true'); document.body.appendChild(capa);
+ var chico=innerWidth<700, azar=Math.random;
+ if(!f.fuegos){
+  for(var i=0,n=chico?18:36;i<n;i++){
+   var p=document.createElement('i'); p.textContent=f.que[i%f.que.length];
+   p.style.cssText='left:'+azar()*100+'%;font-size:'+(12+azar()*14)+'px;color:'+(f.color||'inherit')+';animation-duration:'+(7+azar()*8)+'s;animation-delay:-'+azar()*15+'s';
+   capa.appendChild(p);
+  }
+  return;
+ }
+ var colores=['#ef4b4b','#f98b32','#f7cc3c','#4caf6d','#4a86d8','#c06bd6'];
+ setInterval(function(){
+  if(document.hidden) return;
+  var x=10+azar()*80, y=10+azar()*45, color=colores[Math.floor(azar()*6)];
+  for(var k=0,n=chico?16:28;k<n;k++){
+   var c=document.createElement('b'), a=k/n*6.283, r=60+azar()*80;
+   c.style.cssText='left:'+x+'%;top:'+y+'%;background:'+color+';box-shadow:0 0 8px '+color;
+   capa.appendChild(c);
+   c.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+40)+'px)',opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=function(){this.effect.target.remove();};
+  }
+ },900);
+});
+</script>
