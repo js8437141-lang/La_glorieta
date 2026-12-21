@@ -1,0 +1,2 @@
+<a class="tarjeta" href="{% url 'seccion' s.id %}"><span class="insignia" aria-hidden="true">{% if "tbol" in s.nombre %}⚽{% elif "ley" in s.nombre %}🏐{% elif "ultura" in s.nombre %}🎭{% elif "eporte" in s.nombre %}🏅{% elif "mprend" in s.nombre %}💡{% else %}🌈{% endif %}</span>
+<h3>{{ s.nombre }}</h3><p>Ver actividades y novedades</p></a>
